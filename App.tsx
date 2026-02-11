@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { PlanetData } from './types';
 import { PLANETS, SUN } from './constants';
-import SolarSystemView from './components/SolarSystemView';
-import PlanetDetails from './components/PlanetDetails';
+import SolarSystemView from './SolarSystemView';
+import PlanetDetails from './PlanetDetails';
 
 const App: React.FC = () => {
   const [selectedPlanet, setSelectedPlanet] = useState<PlanetData | null>(null);
@@ -12,7 +12,6 @@ const App: React.FC = () => {
 
   const navigationItems = [SUN, ...PLANETS];
 
-  // Handle keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (showWelcome) return;
@@ -69,7 +68,7 @@ const App: React.FC = () => {
         <div className="max-w-7xl mx-auto flex justify-between items-start">
           <div className="pointer-events-auto bg-slate-900/40 backdrop-blur-md p-4 rounded-2xl border border-white/5 shadow-xl">
             <h1 className="text-xl md:text-3xl font-black text-white">מערכת השמש</h1>
-            <p className="text-slate-400 text-xs mt-1">השתמשו בחיצים במקלדת כדי לעבור בין עולמות</p>
+            <p className="text-slate-400 text-xs mt-1">השתמשו בחיצים במקלדת למעבר מהיר</p>
           </div>
           
           <div className="flex flex-col gap-3 pointer-events-auto items-end">
@@ -77,13 +76,13 @@ const App: React.FC = () => {
               onClick={() => setScaleMode(!scaleMode)}
               className={`px-5 py-2.5 backdrop-blur border rounded-xl text-xs font-bold transition-all flex items-center gap-3 shadow-lg ${scaleMode ? 'bg-blue-600 border-blue-400 text-white' : 'bg-slate-900/80 border-slate-700 text-slate-300'}`}
             >
-              <span>{scaleMode ? '📏 סדר גודל: מציאותי' : '📐 סדר גודל: תרשימי'}</span>
+              <span>{scaleMode ? '📏 סדר גודל: מציאותי' : '📐 סדר גודל: תצוגה ברורה'}</span>
             </button>
             <button 
               onClick={() => setAnimationEnabled(!animationEnabled)}
               className="px-5 py-2.5 bg-slate-900/80 backdrop-blur border border-slate-700 rounded-xl text-xs font-bold hover:bg-slate-800 transition-all flex items-center gap-3 shadow-lg"
             >
-              <div className={`w-2.5 h-2.5 rounded-full ${animationEnabled ? 'bg-green-500' : 'bg-red-500'}`}></div>
+              <div className={`w-2.5 h-2.5 rounded-full ${animationEnabled ? 'bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.6)]' : 'bg-red-500'}`}></div>
               {animationEnabled ? 'תנועה פעילה' : 'תנועה מושהית'}
             </button>
           </div>
@@ -108,14 +107,14 @@ const App: React.FC = () => {
               className={`shrink-0 flex flex-col items-center transition-all duration-300 ${selectedPlanet?.id === planet.id ? 'scale-110 opacity-100' : 'opacity-40 hover:opacity-100'}`}
             >
               <div 
-                className="w-10 h-10 md:w-12 md:h-12 rounded-full mb-2 border-2 transition-all"
+                className="w-10 h-10 md:w-12 md:h-12 rounded-full mb-2 border-2 transition-all shadow-lg"
                 style={{ 
                   backgroundColor: planet.color,
                   borderColor: selectedPlanet?.id === planet.id ? 'white' : 'transparent',
                   boxShadow: selectedPlanet?.id === planet.id ? `0 0 15px ${planet.color}` : 'none'
                 }}
               />
-              <span className="text-[10px] md:text-xs font-bold text-white">{planet.name}</span>
+              <span className="text-[10px] md:text-xs font-bold text-white whitespace-nowrap">{planet.name}</span>
             </button>
           ))}
         </div>
